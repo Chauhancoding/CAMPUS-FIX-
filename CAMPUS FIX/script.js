@@ -1,10 +1,10 @@
 
-"use strict";
+"Use Strict";
 
 const ADMIN_CODE = "CAMPUS@123";
 const STORAGE_KEY = "campusFixComplaintsV1";
 
-// HTML elements
+// HTML Elements
 const complaintForm = document.getElementById("complaintForm");
 const formMessage = document.getElementById("formMessage");
 const trackForm = document.getElementById("trackForm");
@@ -22,7 +22,7 @@ const navLinks = document.getElementById("navLinks");
 
 const VALID_STATUSES = ["Pending", "In Progress", "Resolved"];
 
-// Read complaints safely from localStorage
+// Read Complaints Safely From LocalStorage
 function loadComplaints() {
     try {
         const savedData = localStorage.getItem(STORAGE_KEY);
@@ -52,7 +52,7 @@ function loadComplaints() {
 
 let complaints = loadComplaints();
 
-// Save complaints to localStorage
+// Save Complaints To LocalStorage
 function saveComplaints() {
     try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(complaints));
@@ -68,15 +68,12 @@ function saveComplaints() {
     }
 }
 
-// Show messages safely
 function setMessage(element, message, type) {
     if (!element) return;
 
     element.textContent = message;
     element.className = "message " + type;
 }
-
-// Create an element with safe text content
 function makeElement(tag, className, text) {
     const element = document.createElement(tag);
 
